@@ -1,0 +1,13 @@
+version: "3.9"
+
+services:
+  app:
+    build: .
+    container_name: quiz_solver
+    ports:
+      - "8000:8000"
+    environment:
+      - AIPIPE_TOKEN="eyJhbGciOiJIUzI1NiJ9.eyJlbWFpbCI6IjIzZjMwMDA3MDRAZHMuc3R1ZHkuaWl0bS5hYy5pbiJ9.3AjqOy6ysXWybOEJ258yOHWdjCKOiH4pbunUU5Wj03M"
+    volumes:
+      - ./logs:/app/logs
+    restart: unless-stopped
